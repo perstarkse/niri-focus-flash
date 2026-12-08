@@ -185,3 +185,12 @@ assets = [
     ["resources/niri.service", "/usr/lib/systemd/user/", "644"],
     ["resources/niri-shutdown.target", "/usr/lib/systemd/user/", "644"],
 ]
+
+# infra-00w.4: libdisplay-info-sys 0.3.0 rejects the system libdisplay-info
+# 0.4.0 shipped by nixpkgs 26.11. Use the pending upstream 0.4 support from
+# Smithay/libdisplay-info-rs#21 (pinned to an immutable rev) until a release
+# with v0.4 bindings lands on crates.io, then drop this section.
+[patch.crates-io]
+libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", rev = "a2890463af474e4ec3f0037d54d53caba2b9f38b" }
+libdisplay-info-derive = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", rev = "a2890463af474e4ec3f0037d54d53caba2b9f38b" }
+libdisplay-info-sys = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", rev = "a2890463af474e4ec3f0037d54d53caba2b9f38b" }
